@@ -1,12 +1,13 @@
 const express = require('express')
 const app = express()
+const path = require ('path')
 const MongoClient = require('mongodb').MongoClient
 const PORT = 3000
 require('dotenv').config({ path: '.env' })
 const uri = process.env.DB_STRING
 
 
-//********SET UP SERVER */
+//********SET UP SERVER **********/
 app.set('view engine', 'ejs')
 app.use(express.static('public'))
 app.use(express.urlencoded({ extended: true }))
@@ -27,6 +28,8 @@ MongoClient.connect(dbConnectionStr)
         db = client.db(dbName)
     })
 
-//NEXT STEP: 1) make sure gitignore is set up correctly
-//push to git and set up github
+//NEXT STEP: serve an html file
 
+app.get('/',(req,res)=>{
+    res.sendFile(path.join(__dirname,'main.html'))
+})
