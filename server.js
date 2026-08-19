@@ -1,0 +1,32 @@
+const express = require('express')
+const app = express()
+const MongoClient = require('mongodb').MongoClient
+const PORT = 3000
+require('dotenv').config({ path: '.env' })
+const uri = process.env.DB_STRING
+
+
+//********SET UP SERVER */
+app.set('view engine', 'ejs')
+app.use(express.static('public'))
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
+
+const port = process.env.PORT || PORT
+app.listen(port, ()=>{
+    console.log(`Server running on port ${port}`)
+})
+
+//*****MONGO DB CONNECTION******/
+let db,
+    dbConnectionStr = uri,
+    dbName = 'books'
+MongoClient.connect(dbConnectionStr)
+    .then(client => {
+        console.log(`Connected to ${dbName} Database`)
+        db = client.db(dbName)
+    })
+
+//NEXT STEP: 1) make sure gitignore is set up correctly
+//push to git and set up github
+
