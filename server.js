@@ -28,8 +28,13 @@ MongoClient.connect(dbConnectionStr)
         db = client.db(dbName)
     })
 
-//NEXT STEP: serve an html file
-
+//********Serving EJS file, taking from DB...****** */
 app.get('/',(req,res)=>{
-    res.sendFile(path.join(__dirname,'main.html'))
+    db.collection('book-collection').find().toArray()
+    .then(data=> {
+        res.render('index.ejs',{info:data})
+        console.log(data)
+    })
+    .catch(error => console.error(error))
 })
+// NEXT STEPS: Layout basic info of user's profile page (name, books read, number of books )
