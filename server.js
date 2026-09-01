@@ -37,4 +37,16 @@ app.get('/',(req,res)=>{
     })
     .catch(error => console.error(error))
 })
-// NEXT STEPS: Layout basic info of user's profile page (name, books read, number of books )
+
+//********POST Request- New Book***** */
+
+app.post('/createBook',(req,res)=>{
+    console.log(req.body)
+    db.collection('book-collection').insertOne({title: req.body.bookTitle})
+        .then(result =>{
+        console.log('song added!')
+        res.redirect('/')
+    })
+    .catch(error => console.log(error))
+})
+// NEXT STEPS: DELETE Request (delete a book from list)
